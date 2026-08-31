@@ -1,0 +1,67 @@
+// Mobile Menu Toggle
+const mobileMenu = document.getElementById('mobile-menu');
+const navLinks = document.getElementById('nav-links');
+const links = document.querySelectorAll('.nav-links li a');
+
+mobileMenu.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+// Close mobile menu when link is clicked
+links.forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+    });
+});
+
+// Form Validation
+const contactForm = document.getElementById('contactForm');
+
+contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    let isValid = true;
+    
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const message = document.getElementById('message');
+    
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const messageError = document.getElementById('messageError');
+    
+    // Reset errors
+    nameError.style.display = 'none';
+    emailError.style.display = 'none';
+    messageError.style.display = 'none';
+    name.style.borderColor = '#ccc';
+    email.style.borderColor = '#ccc';
+    message.style.borderColor = '#ccc';
+
+    // Validate Name
+    if (name.value.trim() === '') {
+        nameError.style.display = 'block';
+        name.style.borderColor = '#e74c3c';
+        isValid = false;
+    }
+
+    // Validate Email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value.trim())) {
+        emailError.style.display = 'block';
+        email.style.borderColor = '#e74c3c';
+        isValid = false;
+    }
+
+    // Validate Message
+    if (message.value.trim() === '') {
+        messageError.style.display = 'block';
+        message.style.borderColor = '#e74c3c';
+        isValid = false;
+    }
+
+    if (isValid) {
+        alert('Thank you for reaching out! Your message has been sent successfully.');
+        contactForm.reset();
+    }
+});
